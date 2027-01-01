@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>T'abuses</title>
-<meta name="claude:search" content="T'abuses is a French party game app for phones with 14 mini-games: a name-picking wheel, impostor word game, truth or dare, would you rather, never have I ever, drawing impostor, bidding, color guessing and quick challenges. Players either share one phone or join a private room with a code, each on their own phone. Six backgrounds including a dark mode, profile photos, flat candy colors, glossy blob characters, a night funfair scene, illustrated game posters, confetti and sound effects. Also called jeu de soirée or jeu d'apéro.">
-<meta name="tabuses-version" content="2027-01-01-6">
+<meta name="claude:search" content="T'abuses is a French party game app for phones with 15 mini-games: an outdoor GPS tag game called Manhunt, a name-picking wheel, impostor word game, truth or dare, would you rather, never have I ever, drawing impostor, bidding, color guessing and quick challenges. Players either share one phone or join a private room with a code, each on their own phone. Six backgrounds including a dark mode, profile photos, flat candy colors, glossy blob characters, a night funfair scene, illustrated game posters, confetti and sound effects. Also called jeu de soirée or jeu d'apéro.">
+<meta name="tabuses-version" content="2027-01-01-7">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#2438ff">
@@ -281,6 +281,13 @@ button.badge{min-height:44px}.card .seg{width:100%}.badge u{text-underline-offse
 #toast{bottom:120px;z-index:9;border-radius:20px}
 
 .vw~.timer{font-size:30px;padding:6px 16px 8px;min-width:84px}.vw{position:relative;width:min(100%,33vh,380px);aspect-ratio:1;border:4px solid var(--lip);border-radius:28px;overflow:hidden;background:linear-gradient(#1c1f45,#070818);box-shadow:0 0 0 4px #aeb7d8,0 0 0 7px var(--lip),0 18px 26px #05061f80;margin:8px 0;display:grid;place-items:center}.vw video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vw.mir video{transform:scaleX(-1)}.vw span{position:absolute;left:10px;right:10px;bottom:10px;background:#05061fd9;color:#fff;border-radius:14px;padding:7px 12px;font-size:15px;line-height:1.25}
+
+.mw{position:relative}#mslot{height:min(39vh,440px);border:4px solid var(--lip);border-radius:26px;overflow:hidden;background:#dfe7d8;box-shadow:0 0 0 4px #aeb7d8,0 0 0 7px var(--lip),0 18px 24px #05061f80;margin:7px;isolation:isolate}#map{width:100%;height:100%;background:#dfe7d8;color:#0b0d2e}#map svg{display:inline}
+[data-th=nuit] #map .leaflet-tile-pane,[data-th=noir] #map .leaflet-tile-pane{filter:invert(.92) hue-rotate(180deg) brightness(.85)}
+#mst{position:absolute;left:20px;right:20px;top:20px;z-index:2;background:#05061fe0;color:#fff;border-radius:14px;padding:8px 13px;font-size:15px;line-height:1.25;text-align:center;pointer-events:none}
+.mi{background:none;border:0;display:grid;place-items:center}.mi svg{width:100%;height:100%}.mi b{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#0b0d2e;color:#fff;border-radius:9px;padding:1px 8px;font:800 13px/1.4 Figtree,sans-serif;white-space:nowrap}.fu::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:4px solid #ff4f6d;animation:png 1.6s ease-out infinite}@keyframes png{from{transform:scale(.5)}to{transform:scale(1.5);opacity:0}}.ho{opacity:.85}.hop svg{animation:bob 1.4s ease-in-out infinite}.moi i{width:20px;height:20px;border-radius:50%;background:#2f9bff;border:4px solid #fff;box-shadow:0 0 0 2px #0b0d2e,0 3px 8px #05061f99}
+.hud{display:flex;align-items:stretch;gap:3px;border:3px solid var(--lip);border-radius:20px;overflow:hidden;background:var(--lip);box-shadow:0 8px 16px #05061f66}.hud>*{flex:1;background:linear-gradient(#1c1f45,#0b0d26);color:#fff;padding:9px 6px;text-align:center;font-size:13px;line-height:1.2;display:grid;align-content:center}.hud b{font:400 16px/1.1 "Dela Gothic One",Impact,sans-serif;flex:1.35;color:#0b0d2e}.hc b{background:linear-gradient(#ff9aae,#ff4f6d)}.hf b{background:linear-gradient(#b6ffd2,#2fd07f)}.hud strong{display:block;font:400 21px/1.15 "Dela Gothic One",Impact,sans-serif;color:#ffe14d;font-variant-numeric:tabular-nums}
+.rg{margin:0;padding-left:20px;text-align:left;display:grid;gap:7px;line-height:1.35}.gad{border:3px solid var(--lip);border-radius:20px;padding:13px 14px;display:grid;gap:10px;background:#7a7f9b22;line-height:1.35}.gad em{font-style:normal;background:#1fb873;color:#0b0d2e;border-radius:99px;padding:1px 9px;font-size:14px}.gad .big{min-height:50px;padding:9px}.coins{display:flex;align-items:center;gap:10px;font-size:22px}.coins svg{width:38px;height:38px}.jl{background:#05061f80;color:#fff;border-radius:14px;padding:8px 12px}
 </style>
 <div id="bg" aria-hidden="true"></div><canvas id="fx" aria-hidden="true"></canvas><div id="spl" aria-hidden="true"></div><div id="fly" aria-hidden="true"></div>
 <input type="file" id="file" accept="image/*" aria-label="Choisir une photo" tabindex="-1">
@@ -606,9 +613,7 @@ roue:{n:'La roue',c:'var(--pink)',min:2,r:"Le joueur choisit sa roue : tout le m
  done(g){if(!g.in[g.p])return this.deal(g);g.l=shuf(this.pool(g,g.in[g.p]));this.spin(g)},
  spin(g){g.w=rnd(g.l.length);g.jt=Math.random()*.7-.35;g.mv=bouge(g.p)?g.p:0;g.txt=draw1(g.mv?'mv_roue':'roue');to(g,'fin')},
  act(g,p,v,h){if(!h||g.ph!=='fin')return;if(v.x==='re'&&op('re'))this.spin(g);if(v.x==='ok'){add(g.p,1);add(g.l[g.w],1);deal()}},
- show(g){const L_=Array.from({length:Math.ceil(6/g.l.length)},()=>g.l).flat(),n=L_.length,a=360/n,rot=2160-(g.w+.5+g.jt)*a,pt=(d,r)=>{const t=(d-90)*Math.PI/180;return[(100+r*Math.cos(t)).toFixed(2),(100+r*Math.sin(t)).toFixed(2)]},fs=Math.max(4,Math.min(13,170/n+3));
-  return`<div class="wheel"><svg viewBox="0 0 200 200" class="disc" style="transform:rotate(${rot}deg)" role="img" aria-label="La roue s'arrête sur ${nm(g.l[g.w])}">${L_.map((id,i)=>{const m=(i+.5)*a,nme=[...pl(id).name].slice(0,11).join('');return(n===1?`<circle cx="100" cy="100" r="96" fill="${COL[1]}"/>`:`<path d="M100 100L${pt(i*a,96)}A96 96 0 ${a>180?1:0} 1 ${pt((i+1)*a,96)}Z" fill="${COL[(i===n-1&&n%8===1?i+3:i)%8]}" stroke="#0b0d2e" stroke-width="${n>40?.4:1.5}"/>`)+(n>70?'':`<text transform="rotate(${m-90} 100 100) translate(184 100)" text-anchor="end" dominant-baseline="central" font-size="${fs}" font-weight="800" fill="#0b0d2e">${esc(nme)}</text>`)}).join('')}</svg><svg class="rim" viewBox="0 0 200 200"><circle cx="100" cy="100" r="93" fill="url(#gV)" opacity=".75"/><circle cx="100" cy="100" r="95" fill="none" stroke="#7a3d00" stroke-width="11"/><circle cx="100" cy="100" r="95" fill="none" stroke="url(#gG)" stroke-width="8"/>${Array.from({length:20},(_,i)=>bulb(+(100+95*Math.sin(i*Math.PI/10)).toFixed(1),+(100-95*Math.cos(i*Math.PI/10)).toFixed(1),2.7,i)).join('')}${shd(100,106,25,24,.35)}${vol(cir(100,100,23),'#ff4f6d',4)}${face(100,101,.68,0)}</svg><svg class="ptr" viewBox="0 0 40 46"><path d="M20 44 4 8Q20-4 36 8Z" fill="#ff4f6d" stroke="#070824" stroke-width="4" stroke-linejoin="round"/><path d="M20 38 8 10Q20 1 32 10Z" fill="url(#gV)"/><circle cx="20" cy="12" r="4.500" fill="url(#gB)"/></svg></div>
-  <div class="after">${card(`<div class="row" style="justify-content:center;align-items:center">${who(g.p,56)}<b style="font-size:26px">+</b>${who(g.l[g.w],56)}</div><h1 style="font-size:clamp(20px,5.8vw,28px)">${nm(g.p)} : ${esc(g.txt).replace('{b}',nm(g.l[g.w])).replace('{b}',nm(g.l[g.w]))}</h1>`,'var(--pink)','')}${g.mv?camBtn(g):`<div class="row">${hb('Fait, +1 chacun',{x:'ok'})}${hb('Joker',{next:1},'alt')}</div>`}${op('re')?hb('Relancer la roue',{x:'re'},'dark'):''}${g.mv?'':wait1("L'hôte valide et passe au suivant.")}</div>`}},
+ show(g){return wheelH(g)+`<div class="after">${card(`<div class="row" style="justify-content:center;align-items:center">${who(g.p,56)}<b style="font-size:26px">+</b>${who(g.l[g.w],56)}</div><h1 style="font-size:clamp(20px,5.8vw,28px)">${nm(g.p)} : ${esc(g.txt).replace('{b}',nm(g.l[g.w])).replace('{b}',nm(g.l[g.w]))}</h1>`,'var(--pink)','')}${g.mv?camBtn(g):`<div class="row">${hb('Fait, +1 chacun',{x:'ok'})}${hb('Joker',{next:1},'alt')}</div>`}${op('re')?hb('Relancer la roue',{x:'re'},'dark'):''}${g.mv?'':wait1("L'hôte valide et passe au suivant.")}</div>`}},
 
 infiltre:{n:"L'infiltré",c:'var(--mint)',min:3,r:"Tout le monde reçoit le même mot, sauf l'infiltré qui a un mot proche. Personne ne sait s'il est l'infiltré. Donnez un indice chacun, débattez, éliminez.",
  deal(g){const w=draw1('infiltre'),f=rnd(2);g.w=[w[f],w[1-f]];g.sp=shuf(g.ps).slice(0,Math.max(1,op('nb')?Math.min(op('nb'),Math.floor((g.ps.length-1)/2)):Math.floor(g.ps.length/5)));g.alive=shuf(g.ps);g.win=null;to(g,'role')},
@@ -734,10 +739,141 @@ mots:[['v','Vies par joueur',[[1,'1'],[3,'3'],[5,'5']],3],['t','Temps par tour',
 quinous:[['me','Voter pour soi-même',[[1,'Autorisé'],[0,'Interdit']],1]],
 dessin:[['tr','Traits par joueur',[[1,'1'],[2,'2'],[3,'3']],2]],
 chrono:[['d','Durées',[[.5,'Courtes'],[1,'Normales'],[1.8,'Longues']],1]]};
-const opDef=id=>({n:['infiltre','mots','dessin','chrono'].includes(id)?3:10,...Object.fromEntries(OPT[id].map(o=>[o[0],o[3]]))});
+const opDef=id=>({n:['infiltre','mots','dessin','chrono'].includes(id)?3:id==='manhunt'?1:10,...Object.fromEntries(OPT[id].map(o=>[o[0],o[3]]))});
 const opOf=id=>({...opDef(id),...(U.op?.[id]||{})});
 const op=k=>S.g.op[k];
 const CAMG=['defi','av','roue'];
+/* ================= MANHUNT : la chasse en extérieur =================
+ L'hôte arbitre. Les positions ne passent jamais dans l'état partagé : chaque téléphone
+ les envoie à l'hôte avec sa propre clé (ECDH), et l'hôte ne les transmet qu'aux chasseurs. */
+const GE={on:false,w:null,me:null,pos:{},kp:null,pub:'',kpub:{},keys:{},blob:null,rv:null,near:null,help:null,pick:false,err:'',out:0};
+const MH=()=>S?.g?.id==='manhunt'?S.g:null,hunt=i=>!!S?.g?.hu?.includes(i);
+const mts=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.hypot(x,y)*6371000};
+const cap=(a,b)=>{const x=(b[1]-a[1])*Math.cos(a[0]*Math.PI/180),y=b[0]-a[0];return(Math.atan2(x,y)*180/Math.PI+360)%360};
+const pas=(c,d,t)=>[c[0]+d*Math.cos(t)/111195,c[1]+d*Math.sin(t)/(111195*Math.cos(c[0]*Math.PI/180))];
+const okP=p=>Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&Math.abs(p[0])<=85&&Math.abs(p[1])<=180;
+const mmss=t=>{t=Math.max(0,Math.ceil(t/1e3));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const B6=b=>btoa(String.fromCharCode(...new Uint8Array(b))),U6=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function geKey(){if(GE.kp)return;GE.kp=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},false,['deriveKey']);GE.pub=B6(await crypto.subtle.exportKey('raw',GE.kp.publicKey));if(isH()&&MH()){S.pk=GE.pub;commit()}}
+async function keyOf(pub){return GE.keys[pub]??=crypto.subtle.importKey('raw',U6(pub),{name:'ECDH',namedCurve:'P-256'},false,[]).then(k=>crypto.subtle.deriveKey({name:'ECDH',public:k},GE.kp.privateKey,{name:'AES-GCM',length:256},false,['encrypt','decrypt']))}
+async function geEnc(pub,o){const iv=crypto.getRandomValues(new Uint8Array(12)),d=await crypto.subtle.encrypt({name:'AES-GCM',iv},await keyOf(pub),new TextEncoder().encode(JSON.stringify(o)));return B6(iv)+'.'+B6(d)}
+async function geDec(pub,s){const[a,b]=s.split('.');return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:U6(a)},await keyOf(pub),U6(b))))}
+/* mon GPS : seulement après mon accord, et coupé dès que la partie s'arrête */
+function geOn(){if(GE.on)return;if(!navigator.geolocation)return toast('Ce navigateur ne donne pas la position.');GE.err='';geKey();
+ GE.w=navigator.geolocation.watchPosition(p=>{GE.on=true;GE.err='';GE.me=[p.coords.latitude,p.coords.longitude,Math.round(p.coords.accuracy||50),Date.now()];geSend()},e=>{GE.err=e.code===1?'Position refusée. Autorise-la pour ce site dans les réglages du téléphone.':'GPS introuvable. Va dans un endroit dégagé.';if(e.code===1)geOff();render()},{enableHighAccuracy:true,maximumAge:2000,timeout:20000});GE.on=true;render()}
+function geOff(){if(GE.w!=null)navigator.geolocation?.clearWatch(GE.w);GE.w=null;GE.on=false;GE.me=null;GE.blob=null;GE.rv=null;GE.near=null;GE.help=null;GE.pick=false}
+let geT=0;
+async function geSend(f){const g=MH();if(!g||!GE.on||!GE.me||(!f&&Date.now()-geT<2500))return;geT=Date.now();if(isH())return geGot(U.id,GE.me);if(!S.pk||!GE.pub)return;try{GE.blob=await geEnc(S.pk,[...GE.me.slice(0,3),now()]);ping()}catch{}}
+/* côté hôte */
+function geGot(i,p){const g=MH();if(!g||!okP(p)||!g.ps?.includes(i))return;const neuf=!GE.pos[i];GE.pos[i]=[p[0],p[1],clamp(p[2],1,5000),Date.now()];g.rd??={};if(neuf||!g.rd[i]){g.rd[i]=1;if(i===U.id&&!g.z)mhZone(g,[p[0],p[1]],g.r||400);commit()}if(g.ph==='chasse'&&!g.pa&&mhLoot(g,i))commit()}
+function tell(i,o){if(i===U.id)return geRecv(o);const k=GE.kpub[i];if(k)geEnc(k,o).then(b=>N?.raw({mh:i,b})).catch(()=>{})}
+function geRecv(o){if(!MH())return;if(o.k==='ping'){GE.rv=o;navigator.vibrate?.([120,60,120]);if(hunt(U.id))sfx('reveal')}else if(o.k==='near')GE.near={...o,t:Date.now()};else if(o.k==='help')GE.help=o;mhDraw(true)}
+const inZ=(g,p)=>mts(g.z,p)<=g.r;
+/* lieux publics : on demande à OpenStreetMap les chemins et rues piétonnes, sinon on tire au hasard */
+let OW={k:'',l:[]};
+async function owLoad(g){const k=g.z.map(x=>x.toFixed(4)).join()+g.r;if(OW.k===k)return;OW={k,l:[]};const q=`[out:json][timeout:8];way(around:${g.r},${g.z[0]},${g.z[1]})[highway~"^(footway|path|pedestrian|living_street)$"][access!~"private|no"][tunnel!~"."][bridge!~"."];out geom 300;`;
+ try{const c=new AbortController,t=setTimeout(()=>c.abort(),9000),r=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q),{signal:c.signal});clearTimeout(t);const j=await r.json();if(OW.k!==k)return;OW.l=(j.elements||[]).flatMap(e=>(e.geometry||[]).map(p=>[p.lat,p.lon])).filter(p=>okP(p)&&mts(g.z,p)<g.r*.92).slice(0,3000);if(OW.l.length>20&&MH()===g&&g.ph==='prep'&&g.auto){g.co=mhSpots(g,g.co.length||4,[]).map(p=>({p,id:rid(5)}));commit()}}catch{}}
+function mhSpots(g,n,evite){const o=[];for(let t=0;t<400&&o.length<n;t++){const p=OW.l.length>20?pickOf(OW.l):pas(g.z,g.r*.88*Math.sqrt(Math.random()),Math.random()*6.283),e=Math.max(25,g.r/(4+t/40));if([...o,...evite].every(q=>mts(p,q)>e))o.push(p)}return o}
+function mhZone(g,c,r){g.z=c;g.r=r;g.auto=1;g.co=mhSpots(g,4,[]).map(p=>({p,id:rid(5)}));owLoad(g)}
+const chest=p=>({p,id:rid(5),v:pickOf([10,10,10,20,20,20,30,30,50,100])});
+const wal=i=>{S.mw??={};return S.mw[i]??=U.mw?.[i]?{c:U.mw[i].c,b:{...U.mw[i].b}}:{c:50,b:{}}};
+const pay=(i,n)=>{wal(i).c=Math.min(9999,wal(i).c+n)};
+const jnl=(g,t)=>{g.log=[{t,n:(g.log?.[0]?.n||0)+1},...(g.log||[])].slice(0,4)};
+function mhLoot(g,i){const p=GE.pos[i],m=Math.min(p[2],25);let ch=false;if(p[2]>120)return false;
+ for(const z of g.co){const c=((g.cd??={})[i]??={});if(mts(p,z.p)<=25+m&&now()>(c[z.id]||0)){c[z.id]=now()+3e5;pay(i,20);(g.ev??={})[i]={n:rid(4),t:'Zone à pièces : +20'};ch=true}}
+ for(const c of g.ch)if(!c.at&&mts(p,c.p)<=18+m){c.at=now()+12e4;pay(i,c.v);(g.ev??={})[i]={n:rid(4),t:`Coffre ouvert : +${c.v} pièces`};ch=true;break}return ch}
+function mhPing(g,to_){const pts=[],hs=[];let br=0;for(const i of g.ps){const p=GE.pos[i];if(hunt(i)){if(p)hs.push([i,p[0],p[1]]);continue}const f=(g.fx??={})[i]??={};if(!to_){if(f.br){f.br=0;br++;continue}}if(f.le){pts.push([i,f.le[0],f.le[1],0]);if(!to_)f.le=null}else if(p)pts.push([i,+p[0].toFixed(5),+p[1].toFixed(5),Date.now()-p[3]>45000?1:0])}
+ const o={k:'ping',t:now(),pts,hs,br};(to_?[to_]:g.hu).forEach(i=>tell(i,o));if(!to_){GE.last=o;setTimeout(()=>{if(MH()===g)g.hu.forEach(i=>i!==U.id&&tell(i,o))},2200)}}
+function mhCatch(g,f,by){if(g.ph!=='chasse'||hunt(f)||!g.ps.includes(f))return;g.cl=null;g.hu.push(f);if(by&&by!==f)pay(by,30);(g.or??=[]).push(f);jnl(g,`${pl(f).name} est contaminé${pl(f).sx==='f'?'e':''} !`);if(GE.last)tell(f,GE.last);if(g.ps.every(hunt))mhEnd(g,'c')}
+function mhEnd(g,w){g.win=w;if(w==='c'){add(g.hu[0],3);g.hu.slice(1).forEach(i=>add(i,1))}else g.ps.filter(i=>!hunt(i)).forEach(i=>{add(i,3);pay(i,50)});U.mw={...U.mw,...S.mw};const l=Object.entries(U.mw);if(l.length>60)U.mw=Object.fromEntries(l.slice(-60));GE.pos={};to(g,'fin')}
+/* gadgets : [nom, prix, camp, effet] */
+const GAD={leurre:['Leurre GPS',60,'f','Place un faux point : les chasseurs le verront à ta place au prochain signal.'],brouille:['Brouilleur',80,'f','Ta position ne sera pas envoyée au prochain signal.'],sursis:['Sursis',50,'f','Repousse le prochain signal de 30 secondes pour tous les fugitifs.'],bouclier:['Bouclier',120,'f','Le prochain chasseur qui te touche doit te laisser 20 secondes pour filer.'],radar:['Radar',60,'c','Montre tout de suite les fugitifs à moins de 150 m de toi.'],traque:['Traqueur',90,'c','Pendant 45 secondes, distance et direction du fugitif le plus proche.'],signal:['Signal forcé',100,'c','Déclenche le signal GPS maintenant, pour tous les chasseurs.']};
+function mhGad(g,i,v){const d=GAD[v.g],w=wal(i),f=(g.fx??={})[i]??={};if(!d||!w.b[v.g]||(d[2]==='c')!==hunt(i)||g.ph!=='chasse'||g.pa)return;
+ if(v.g==='leurre'){if(!okP(v.p)||!inZ(g,v.p)||f.le)return;f.le=[+(+v.p[0]).toFixed(5),+(+v.p[1]).toFixed(5)]}
+ else if(v.g==='brouille'){if(f.br)return;f.br=1}else if(v.g==='sursis'){g.nx+=30e3;jnl(g,'Un fugitif retarde le signal de 30 secondes')}
+ else if(v.g==='bouclier'){if(f.sh)return;f.sh=1}
+ else if(v.g==='radar'){const p=GE.pos[i];if(!p)return;const pts=g.ps.filter(j=>!hunt(j)&&GE.pos[j]&&mts(p,GE.pos[j])<=150).map(j=>[j,GE.pos[j][0],GE.pos[j][1],0]);tell(i,{k:'ping',t:now(),pts,hs:[],br:0,rad:1})}
+ else if(v.g==='traque')f.tr=now()+45e3;else if(v.g==='signal'){mhPing(g);g.nx=now()+op('pi')*1e3;jnl(g,'Un chasseur a forcé le signal')}
+ w.b[v.g]--;}
+G.manhunt={n:'Manhunt',c:'var(--mint)',min:3,r:"À jouer dehors, chacun avec son téléphone. La roue désigne le premier chasseur, les fugitifs ont un peu d'avance. À intervalles réguliers, les chasseurs reçoivent la position GPS des fugitifs. Un fugitif touché devient chasseur. Les pièces trouvées dans les zones et les coffres servent à acheter des gadgets. Les fugitifs gagnent s'il en reste un à la fin du temps.",
+ deal(g){Object.assign(g,{hu:[],rd:{},fx:{},cd:{},ev:{},log:[],ch:[],or:[],cl:null,pa:null,win:null,nx:0});GE.pos={};GE.last=null;to(g,'prep');S.pk=GE.pub||S.pk;geKey().then(()=>{if(MH()===g&&S.pk!==GE.pub){S.pk=GE.pub;commit()}});if(GE.me)geGot(U.id,GE.me)},
+ need:()=>null,
+ act(g,p,v,h){const x=v.x;
+  if(g.ph==='prep'){if(!h)return;if(x==='rayon'&&g.z&&[150,300,400,800,1500].includes(v.r))mhZone(g,g.z,v.r);else if(x==='centre'&&okP(v.p))mhZone(g,[+v.p[0],+v.p[1]],g.r||400);
+   else if(x==='zone'&&okP(v.p)&&g.z){const i=g.co.findIndex(c=>mts(c.p,v.p)<Math.max(25,g.r/14));g.auto=0;if(i>=0)g.co.splice(i,1);else if(g.co.length<10&&inZ(g,v.p))g.co.push({p:[+v.p[0],+v.p[1]],id:rid(5)})}
+   else if(x==='hasard'&&g.z){g.auto=1;g.co=mhSpots(g,4,[]).map(p=>({p,id:rid(5)}))}
+   else if(x==='roue'){const ok=g.ps.filter(i=>g.rd[i]&&online(i));if(ok.length<3||!g.z)return;g.ps=ok;g.l=shuf(ok);g.w=rnd(ok.length);g.jt=Math.random()*.7-.35;g.hu=[g.l[g.w]];g.ps.forEach(wal);to(g,'tir')}return}
+  if(g.ph==='tir'){if(h&&x==='fuite'){g.ch=mhSpots(g,clamp(Math.round(g.r/90),4,12),g.co.map(c=>c.p)).map(chest);to(g,'fuite');g.nx=now()+op('av')*1e3}return}
+  if(!g.ps.includes(p))return;
+  if(x==='buy'&&GAD[v.g]&&wal(p).c>=GAD[v.g][1]&&(wal(p).b[v.g]||0)<3){wal(p).c-=GAD[v.g][1];wal(p).b[v.g]=(wal(p).b[v.g]||0)+1;return}
+  if(x==='pause'&&!g.pa&&['fuite','chasse'].includes(g.ph)){g.pa={by:p,t:now(),h:v.h?1:0};if(v.h&&GE.pos[p])g.ps.forEach(i=>tell(i,{k:'help',i:p,la:GE.pos[p][0],lo:GE.pos[p][1]}));return}
+  if(x==='reprise'&&g.pa&&(h||p===g.pa.by)){const d=now()-g.pa.t;g.nx+=d;if(g.fin)g.fin+=d;if(g.cl)g.cl.t+=d;for(const i in g.fx)if(g.fx[i].tr)g.fx[i].tr+=d;g.pa=null;return}
+  if(g.ph!=='chasse'||g.pa)return;
+  if(x==='touche'&&!hunt(p))mhCatch(g,p,null);
+  else if(x==='claim'&&hunt(p)&&g.ps.includes(v.f)&&!hunt(v.f)&&!g.cl){const a=GE.pos[p],b=GE.pos[v.f],fr=a&&b&&Date.now()-a[3]<30000&&Date.now()-b[3]<30000;if(fr&&mts(a,b)>60+a[2]+b[2]){g.ev[p]={n:rid(4),t:`Trop loin de ${pl(v.f).name}, selon le GPS`};return}
+   const f=g.fx[v.f]??={};if(f.sh){f.sh=0;jnl(g,`${pl(v.f).name} avait un bouclier : 20 secondes pour filer !`);return}g.cl={f:v.f,by:p,t:now()}}
+  else if(x==='oui'&&g.cl?.f===p)mhCatch(g,p,g.cl.by);else if(x==='non'&&g.cl?.f===p){g.ev[g.cl.by]={n:rid(4),t:`${pl(p).name} dit que tu ne l'as pas touché${pl(p).sx==='f'?'e':''}`};g.cl=null}
+  else if(x==='gad')mhGad(g,p,v)},
+ tick(g){const t=now();if(g.ph==='prep'){const l=S.players.filter(p=>online(p.id)).map(p=>p.id);if(l.join()!==g.ps.join()){g.ps=l;return true}return false}if(g.pa)return false;
+  if(g.ph==='fuite'&&t>=g.nx){to(g,'chasse');g.fin=t+op('du')*6e4;g.nx=t+op('pi')*1e3;jnl(g,'La chasse est ouverte !');return true}
+  if(g.ph!=='chasse')return false;let ch=false;if(t>=g.fin){mhEnd(g,'f');return true}
+  if(g.cl&&t-g.cl.t>20000){mhCatch(g,g.cl.f,g.cl.by);if(g.ph!=='chasse')return true;ch=true}
+  if(t>=g.nx){mhPing(g);g.nx=t+op('pi')*1e3;ch=true}
+  for(const c of g.ch)if(c.at&&t>c.at){const[n]=mhSpots(g,1,g.co.map(c=>c.p));if(n)Object.assign(c,chest(n),{at:0});ch=true}
+  for(const i of g.ps){const p=GE.pos[i];if(hunt(i)){const f=g.fx[i];if(f?.tr>t&&p&&beat%4===0){let b=null;for(const j of g.ps)if(!hunt(j)&&GE.pos[j]){const d=mts(p,GE.pos[j]);if(!b||d<b.d)b={d,c:cap(p,GE.pos[j])}}tell(i,{k:'near',d:b?Math.round(b.d/5)*5:null,c:b?.c,e:f.tr})}}
+   else if(p){const f=g.fx[i]??={},o=mts(g.z,p)>g.r+Math.min(p[2],40);if(o&&!f.ou){f.ou=t;ch=true}else if(!o&&f.ou){f.ou=0;ch=true}else if(o&&t-f.ou>20000&&beat%30===0)g.hu.forEach(j=>tell(j,{k:'ping',t,pts:[[i,p[0],p[1],0]],hs:[],br:0,hz:1}))}}
+  return ch},
+ show(g){const moi=U.id,j=g.ps?.includes(moi),w=S.mw?.[moi]||{c:50,b:{}},ch=hunt(moi),map=`<div class="mw"><div id="mslot"></div><div id="mst" role="status"></div></div>`;
+  if(g.ph==='prep'){const n=g.ps.filter(i=>g.rd[i]).length;
+   if(!GE.on)return card(`<svg viewBox="0 0 160 112" style="width:min(44%,150px);height:auto;aspect-ratio:160/112" aria-hidden="true">${shd(40,106,26,4)+shd(118,106,26,4)}${body(8,10,40,.62)}${body(33,88,34,.62)}<path d="M82 6q16 0 16 16 0 11-16 28-16-17-16-28Q66 6 82 6Z" fill="#ff4f6d" stroke="#0a0b33" stroke-width="3"/><circle cx="82" cy="21" r="6" fill="#fff"/></svg><h1>Prêt à courir dehors ?</h1><ul class="rg"><li>Regarde devant toi, pas ton écran. Ne cours jamais sur une route.</li><li>Reste dans les lieux publics et dans la zone.</li><li>Préviens un adulte, jouez groupés la nuit ou gardez ça pour le jour.</li><li>N'importe qui peut mettre le jeu en pause.</li></ul><p>Ta position sera montrée aux chasseurs pendant la partie. Le partage s'arrête tout seul à la fin.</p>${GE.err?`<p class="err">${esc(GE.err)}</p>`:''}`,'var(--mint)','')+'<button class="big" data-a="geon">Partager ma position et jouer</button><button class="big alt" data-a="toHubSafe">Je ne joue pas</button>';
+   return`<div class="chips">${g.ps.map(i=>`<span class="chip ${g.rd[i]?'':'off'}">${avatar(pl(i))}<span>${nm(i)}${g.rd[i]?'':' …'}</span></span>`).join('')}</div>${GE.err?`<p class="err">${esc(GE.err)}</p>`:''}${map}`
+   +(isH()?(g.z?`<p>Taille de la zone</p><div class="seg">${[[150,'150 m'],[300,'300 m'],[400,'400 m'],[800,'800 m'],[1500,'1,5 km']].map(([r,t])=>`<button data-v="${J({x:'rayon',r})}" class="${g.r===r?'on':''}" aria-pressed="${g.r===r}">${t}</button>`).join('')}</div><p class="center">Touche la carte pour ajouter ou enlever une zone à pièces (${g.co.length}/10). Vérifie qu'elles sont dans des lieux publics.</p><div class="row"><button class="big alt" data-a="mhcentre">Centrer sur moi</button>${btn('Zones au hasard',{x:'hasard'},'alt')}</div>`:'<p class="center">Recherche de ta position…</p>')+(n>=3&&g.z?btn(`Tirer le chasseur (${n} prêts)`,{x:'roue'}):`<button class="big" disabled>Il faut 3 joueurs prêts (${n})</button>`):'<p class="center">L\'hôte prépare la zone de jeu.</p>')}
+  if(g.ph==='tir')return wheelH(g)+`<div class="after">${card(`${avatar(pl(g.hu[0]),110)}<h1>${nm(g.hu[0])} est le chasseur</h1><p>Les autres auront ${op('av')} secondes d'avance.</p>`,'var(--hot)','')}${hb('Lancer la fuite',{x:'fuite'})}${wait1("L'hôte lance le départ.")}</div>`;
+  if(g.ph==='fin')return card(`${g.win==='c'?avatar(pl(g.hu[0]),110):g.ps.filter(i=>!hunt(i)).slice(0,3).map(i=>avatar(pl(i),84)).join('')}<h1>${g.win==='c'?'Les chasseurs gagnent':'Les fugitifs gagnent'}</h1><p>${g.win==='c'?'Tout le monde a été contaminé.':`Toujours libres : ${g.ps.filter(i=>!hunt(i)).map(nm).join(', ')}`}</p><div class="res">${[...g.ps.filter(i=>!hunt(i)),...(g.or||[]).slice().reverse(),g.hu[0]].map(i=>`<div>${avatar(pl(i),38)}<span>${nm(i)} <span style="font-weight:500">${i===g.hu[0]?'premier chasseur':hunt(i)?'contaminé':'libre'}</span></span><b>${+(S.mw?.[i]?.c||0)} pièces</b></div>`).join('')}</div><p>Le partage de position est coupé.</p>`,g.win==='c'?'var(--hot)':'var(--mint)')+nextB();
+  if(!j||!GE.on)return card(`<h1>${j?'Ton GPS est coupé':'Une chasse est en cours'}</h1><p>${j?'Réactive ta position pour revenir dans la partie.':'Tu pourras jouer à la prochaine.'}</p>${GE.err?`<p class="err">${esc(GE.err)}</p>`:''}`)+(j?'<button class="big" data-a="geon">Partager ma position</button>':'');
+  if(g.pa)return card(`<h1>${g.pa.h?`${nm(g.pa.by)} a besoin d'aide`:`Pause demandée par ${nm(g.pa.by)}`}</h1><p>${g.pa.h?'Sa position est sur la carte. Allez voir ensemble. En cas de danger ou de blessure, appelez le 112.':'Arrêtez-vous tous. Le temps est figé.'}</p>`,g.pa.h?'var(--hot)':'var(--sun)','')+(g.pa.h?map:'')+(isH()||g.pa.by===moi?btn('Tout va bien, on reprend',{x:'reprise'}):'<p class="center">L\'hôte relance quand tout va bien.</p>');
+  const fx=g.fx?.[moi]||{},act_=[fx.le&&'Leurre placé',fx.br&&'Brouilleur prêt',fx.sh&&'Bouclier actif'].filter(Boolean),moiC=g.cl?.f===moi;
+  return`<div class="hud ${ch?'hc':'hf'}"><b>${ch?'Chasseur':'Fugitif'}</b><span>${g.ph==='fuite'?(ch?'Départ dans':'Fuis ! Départ dans'):'Temps'}<strong data-t="${+(g.ph==='fuite'?g.nx:g.fin)}">–</strong></span>${g.ph==='chasse'?`<span>Signal<strong data-t="${+g.nx}">–</strong></span><span>Libres<strong>${g.ps.filter(i=>!hunt(i)).length}</strong></span>`:''}</div>
+  ${moiC?card(`<h1>${nm(g.cl.by)} t'a touché${pl(moi).sx==='f'?'e':''} ?</h1><p>Sans réponse dans 20 secondes, c'est oui.</p>`,'var(--hot)','')+`<div class="row">${btn('Oui, contaminé',{x:'oui'})}${btn('Non',{x:'non'},'alt')}</div>`:''}
+  ${fx.ou?'<p class="err">Tu es hors de la zone ! Reviens vite, ou les chasseurs te verront en continu.</p>':''}${map}
+  ${g.ph!=='chasse'?'':ch?`<button class="big no" data-a="sheet" data-x="mhc:" ${g.cl?'disabled':''}>${g.cl?'Vérification…':"J'ai touché quelqu'un"}</button>`:'<button class="big no" data-a="sheet" data-x="mht:">On m\'a touché</button>'}
+  ${act_.length?`<p class="center">${act_.join(', ')}</p>`:''}${g.log?.length?`<p class="center jl">${esc(g.log[0].t)}</p>`:''}
+  <div class="row"><button class="big alt" data-a="sheet" data-x="mhs:">Boutique, ${+w.c} pièces</button><button class="big dark" data-a="sheet" data-x="mhp:">Pause ou aide</button></div>
+  <p class="center">Garde l'écran allumé, sinon le GPS s'arrête.</p>`}
+};
+OPT.manhunt=[['av','Avance des fugitifs',[[30,'30 s'],[60,'60 s']],60],['du','Durée de la chasse',[[10,'10 min'],[20,'20 min'],[30,'30 min'],[45,'45 min']],20],['pi','Signal GPS toutes les',[[30,'30 s'],[60,'60 s'],[120,'2 min']],60]];
+POST.manhunt=['#4be0a0','#0d3b5c',c=>beam(30,90,30)+`<g fill="#0a5a52"><path d="M-170 96 10 60 40 92 70 52 110 90 150 58 330 96V200H-170Z"/></g>`+[[8,100],[146,98],[-60,104],[214,104]].map(([x,y])=>`<path d="M${x-3} ${y}h6v16h-6Z" fill="#6b3f1d"/>${vol(`M${x} ${y-46} ${x+18} ${y-12}H${x+9}L${x+22} ${y+6}H${x-22}L${x-9} ${y-12}H${x-18}Z`,'#1fb873',4)}`).join('')+floor('#0a4a5c')+`<path d="M34 130Q56 108 84 116T128 100" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" opacity=".85"/>`+shd(52,134,22,5)+shd(112,132,20,5)+body(8,22,74,.58)+hero(body(0,86,66,.64))+`<g class="hr" style="animation-delay:-1.2s">${vol('M76 6Q100 6 100 30 100 46 76 70 52 46 52 30 52 6 76 6Z','#ff4f6d',5)}<circle cx="76" cy="30" r="14" fill="#fff"/>${face(76,31,.44,3)}</g><g transform="translate(34 122)">${vol(rr(-15,-9,30,19,4),'#c27f3f',3)}<rect x="-15" y="-3" width="30" height="4" fill="url(#gG)"/><rect x="-4" y="-5" width="8" height="9" rx="2" fill="url(#gG)"/></g>`];
+/* carte */
+let MP=null,LY={};const mEl=document.createElement('div');mEl.id='map';
+async function mhLib(){if(window.L_ok)return;if(window.L_ok===undefined){window.L_ok=null;try{const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';document.head.append(c);await script('https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js');window.L_ok=true}catch{window.L_ok=undefined;toast('La carte ne charge pas. Vérifie le réseau.')}if(window.L_ok)mhSync()}}
+function mhSync(){const g=MH(),b=$('#mslot');if(!g||g.ph==='fin'||!g.ps){if(GE.on&&(!g||g.ph==='fin'))geOff()}if(!b)return;if(!window.L_ok)return void mhLib();
+ if(!MP){b.append(mEl);MP=window.L.map(mEl,{zoomControl:false,attributionControl:true});window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(MP);MP.attributionControl.setPrefix('');MP.setView(GE.me?.slice(0,2)||g.z||[46.6,2.4],GE.me||g.z?16:5);LY.g=window.L.layerGroup().addTo(MP);
+  MP.on('click',e=>{const p=[+e.latlng.lat.toFixed(6),+e.latlng.lng.toFixed(6)],g=MH();if(!g)return;if(GE.pick){if(!inZ(g,p))return toast('Place le leurre dans la zone.');GE.pick=false;send({x:'gad',g:'leurre',p});mhDraw(true)}else if(g.ph==='prep'&&isH())send({x:'zone',p})})}
+ if(mEl.parentNode!==b){b.append(mEl)}MP.invalidateSize({animate:false});mhDraw()}
+const mIc=(h,s,c='')=>window.L.divIcon({className:'mi '+c,html:h,iconSize:[s,s],iconAnchor:[s/2,s/2]});
+let mKey='';
+function mhDraw(f){const g=MH(),L_=window.L;if(!g||!MP||!$('#mslot'))return;const me_=GE.me,ch=hunt(U.id),z=g.z;
+ const pres=me_&&g.ph!=='prep'?g.ch.filter(c=>!c.at&&mts(me_,c.p)<=120):[];
+ const k=JSON.stringify([z,g.r,g.co,g.ph,ch,me_&&me_.slice(0,3),pres.map(c=>c.id),GE.rv?.t,GE.help,g.pa,GE.pick,g.fx?.[U.id]?.le]);if(k!==mKey||f){mKey=k;LY.g.clearLayers();const ad=l=>l.addTo(LY.g);
+  if(z){ad(L_.circle(z,{radius:g.r,color:'#ff4f6d',weight:4,fillOpacity:.05,interactive:false}));const zk=z.join()+g.r;if(LY.z!==zk){LY.z=zk;MP.fitBounds(L_.latLng(z).toBounds(g.r*2.1),{animate:false})}}
+  for(const c of g.co||[]){ad(L_.circle(c.p,{radius:25,color:'#a85e00',weight:2,fillColor:'#ffc400',fillOpacity:.5,interactive:false}));ad(L_.marker(c.p,{interactive:false,icon:mIc(svg('<circle cx="50" cy="56" r="40" fill="#a85e00"/><circle cx="50" cy="48" r="40" fill="url(#gG)"/><circle cx="50" cy="48" r="28" fill="none" stroke="#b86b00" stroke-width="5"/>'),30)}))}
+  for(const c of pres)ad(L_.marker(c.p,{interactive:false,icon:mIc(svg(vol(rr(8,26,84,58,10),'#c27f3f',8)+'<rect x="8" y="46" width="84" height="10" fill="url(#gG)"/><rect x="40" y="40" width="20" height="24" rx="5" fill="url(#gG)"/>'),40,'hop')}));
+  if(ch&&GE.rv){for(const[i,la,lo]of GE.rv.hs||[])if(i!==U.id&&okP([la,lo]))ad(L_.marker([la,lo],{interactive:false,icon:mIc(avatar(pl(i),30),30,'ho')}));for(const[i,la,lo,old]of GE.rv.pts||[])if(okP([la,lo]))ad(L_.marker([la,lo],{interactive:false,zIndexOffset:500,icon:mIc(avatar(pl(i),44)+`<b>${nm(i)}${old?' ?':''}</b>`,44,'fu')}))}
+  if(g.pa?.h&&GE.help)ad(L_.marker([GE.help.la,GE.help.lo],{interactive:false,icon:mIc(avatar(pl(GE.help.i),48),48,'fu')}));
+  const le=g.fx?.[U.id]?.le;if(le&&!ch)ad(L_.marker(le,{interactive:false,opacity:.75,icon:mIc(avatar(pl(U.id),38)+'<b>Leurre</b>',38,'fu')}));
+  if(me_){ad(L_.circle(me_.slice(0,2),{radius:me_[2],color:'#2f9bff',weight:1,fillOpacity:.12,interactive:false}));ad(L_.marker(me_.slice(0,2),{interactive:false,zIndexOffset:900,icon:mIc('<i></i>',24,'moi')}))}}
+ const s=$('#mst');let t='';if(GE.pick)t='Touche la carte pour placer ton leurre';else if(ch&&GE.near&&Date.now()-GE.near.t<6000&&GE.near.e>now())t=GE.near.d==null?'Aucun fugitif repéré':`Le plus proche : ${GE.near.d} m, vers ${['le nord','le nord-est',"l'est",'le sud-est','le sud','le sud-ouest',"l'ouest",'le nord-ouest'][Math.round(GE.near.c/45)%8]}`;
+ else if(ch&&GE.rv&&g.ph==='chasse'){const a=Math.round((now()-GE.rv.t)/1e3);t=`${GE.rv.rad?'Radar':GE.rv.hz?'Fugitif hors zone':'Signal'} il y a ${a<60?a+' s':Math.round(a/60)+' min'}${GE.rv.rad&&!GE.rv.pts.length?' : personne à moins de 150 m':''}${GE.rv.br?`, ${GE.rv.br} brouillé${GE.rv.br>1?'s':''}`:''}`}
+ else if(me_&&me_[2]>80)t='GPS peu précis, va dans un endroit dégagé';else if(pres.length)t='Un coffre est tout près !';if(s&&s.textContent!==t)s.textContent=t;if(s)s.hidden=!t}
+let evN='';
+setInterval(()=>{const g=MH();if(!g){if(GE.on)geOff();return}document.querySelectorAll('[data-t]').forEach(e=>{const t=mmss(g.pa?e.dataset.t-g.pa.t:e.dataset.t-now());if(e.textContent!==t)e.textContent=t});
+ const ev=g.ev?.[U.id];if(ev&&ev.n!==evN){evN=ev.n;toast(ev.t);navigator.vibrate?.(200);sfx('points')}if(GE.on&&GE.me&&Date.now()-geT>3800)geSend(true);mhDraw()},1000);
+const mhSheet=(k)=>{const g=MH();if(!g)return'';const moi=U.id,ch=hunt(moi),w=S.mw?.[moi]||{c:50,b:{}},X='<button class="big dark" data-a="close">Fermer</button>';
+ if(k==='mhs')return`<h2>Boutique</h2><p class="coins">${svg('<circle cx="50" cy="56" r="40" fill="#a85e00"/><circle cx="50" cy="48" r="40" fill="url(#gG)"/>')}<b>${+w.c} pièces</b></p>${Object.entries(GAD).filter(([,d])=>(d[2]==='c')===ch).map(([id,d])=>{const n=w.b[id]||0;return`<div class="gad"><p><b>${d[0]}</b>${n?` <em>${n} dans ton sac</em>`:''}<br>${d[3]}</p><div class="row">${n>=3?'':w.c>=d[1]?`<button class="big alt2" data-v="${J({x:'buy',g:id})}">Acheter, ${d[1]}</button>`:`<button class="big alt2" disabled>${d[1]} pièces</button>`}${n&&g.ph==='chasse'&&!g.pa?`<button class="big" data-a="mhuse" data-x="${id}">Utiliser</button>`:''}</div></div>`}).join('')}<p>Trouve des pièces dans les zones dorées (+20) et les coffres (jusqu'à +100). Les coffres apparaissent quand tu passes à moins de 120 m.</p>${X}`;
+ if(k==='mhp')return`<h2>Tout va bien ?</h2><button class="big" data-a="mhdo" data-x="pause">Simple pause</button><button class="big no" data-a="mhdo" data-x="aide">J'ai besoin d'aide</button><p>« J'ai besoin d'aide » arrête le jeu et montre ta position à tous les joueurs. En cas de danger ou de blessure, appelle le 112.</p>${X}`;
+ if(k==='mhc')return`<h2>Qui as-tu touché ?</h2><div class="stack">${g.ps.filter(i=>!hunt(i)).map(i=>`<button class="pick" data-a="mhclaim" data-x="${i}">${avatar(pl(i),44)}<span>${nm(i)}</span></button>`).join('')}</div>${X}`;
+ return`<h2>Un chasseur t'a touché ?</h2><p>Tu rejoins les chasseurs tout de suite.</p><button class="big no" data-a="mhdo" data-x="touche">Oui, je suis contaminé</button>${X}`};
+
 const SP=['mv','cam','juge','jfin'];
 const needOf=g=>g.ph==='over'||g.ph==='cam'||g.ph==='jfin'?null:g.ph==='mv'?{who:g.ps}:g.ph==='juge'?{who:g.ps.filter(i=>i!==g.who)}:D().need(g);
 const okOf=(g,p,a)=>g.ph==='mv'?a===0||a===1:g.ph==='juge'?a===0||a===1||a===2:!D().ok||D().ok(g,p,a);
@@ -753,7 +889,8 @@ function camAct(g,p,v,h){
  else if(g.ph==='cam'&&p===g.who&&v.x==='camfin'&&g.live)to(g,'juge');
  else if(g.ph==='jfin'&&v.x==='camre'&&p===g.who&&!g.jok){g.live=0;to(g,'cam')}
  else return false;return true}
-const IDS=Object.keys(G),D=()=>G[S.g.id];
+const WIDE=['defi','roue','manhunt'];
+const IDS=['defi','roue','manhunt',...Object.keys(G).filter(k=>!['defi','roue','manhunt'].includes(k))],D=()=>G[S.g.id];
 
 /* ---------- MOTEUR (chez l'hôte) ---------- */
 function deal(){const g=S.g;const ps=S.players.filter(p=>online(p.id)).map(p=>p.id);if(ps.length<D().min){S.g=null;S.msg=`Il faut au moins ${D0(g).min} joueurs pour ce jeu.`;return}
@@ -844,6 +981,7 @@ function send(v,p){if(!S)return;const k=S.g?.k;if(isH()){act(p||actor()||S.host,
 let ci=0,cq=[],cid=Date.now();
 const me=()=>{const m={id:U.id,name:U.name,av:U.av,sx:U.sx,ph:U.ph,q,ch:cq.slice(0,3)},d=PH[U.ph];
  if(S&&d&&S.got?.[U.id]!==U.ph){const n=Math.ceil(d.length/1500);m.c={v:U.ph,i:ci%n,n,d:d.slice(ci%n*1500,ci%n*1500+1500)};ci++}
+ if(MH()&&GE.pub){m.k=GE.pub;if(GE.blob)m.g=GE.blob}
  const w=S?S.players.filter(p=>p.ph&&!PH[p.ph]).map(p=>p.ph).slice(0,3):[];if(w.length)m.w=w;return m};
 const busyPic=()=>S&&N&&!U.host&&((PH[U.ph]&&S.got?.[U.id]!==U.ph)||S.players.some(p=>p.ph&&!PH[p.ph]));
 const PV=/^[a-z0-9]{8}$/,parts={},sent={};
@@ -853,7 +991,8 @@ function picIn(m){const c=m.c;if(c&&PV.test(c.v)&&!PH[c.v]&&c.n>0&&c.n<12&&c.i>=
 function ping(){N&&!U.host&&N.me(me())}
 function hear(m){ // l'hôte reçoit un joueur
  if(!S||!U.host||!m||typeof m!=='object'||!/^[a-z0-9]{4,14}$/.test(m.id)||m.id===S.host||H.out[m.id])return;
- picIn(m);const was=online(m.id);H.seen[m.id]=Date.now();let ch=!was;
+ picIn(m);if(MH()&&typeof m.k==='string'&&m.k.length<120){GE.kpub[m.id]=m.k;if(typeof m.g==='string'&&m.g.length<600&&GE.kp&&GE['l'+m.id]!==m.g){GE['l'+m.id]=m.g;geDec(m.k,m.g).then(p=>{if(okP(p))geGot(m.id,p)}).catch(()=>{})}}
+ const was=online(m.id);H.seen[m.id]=Date.now();let ch=!was;
  let p=S.players.find(p=>p.id===m.id);const name=String(m.name||'Anonyme').trim().slice(0,14)||'Anonyme',av=clamp(m.av,0,47)|0;
  if(m.bye){if(p){S.players=S.players.filter(x=>x!==p);delete H.seen[m.id];check();commit()}return}
  if(!p){S.players.push(p={id:m.id,name,av});ch=true}else if(p.name!==name||p.av!==av){p.name=name;p.av=av;ch=true}
@@ -864,6 +1003,7 @@ function hear(m){ // l'hôte reçoit un joueur
  if(ch)commit()}
 function got(s){ // un joueur reçoit l'état
  if(!U.host&&s&&s.pv){if(PV.test(s.pv)&&okPic(s.d)&&!PH[s.pv]){PH[s.pv]=s.d;savePh();if(!t0)render()}return}
+ if(!U.host&&s&&s.mh){if(s.mh===U.id&&S?.pk&&typeof s.b==='string')geDec(S.pk,s.b).then(geRecv).catch(()=>{});return}
  if(U.host||!s||!Array.isArray(s.players)||!s.score)return;if(s.close){leave('L\'hôte a fermé le salon.');return}
  if(s.kick===U.id){leave('Tu as été retiré du salon.');return}
  if(S&&s.host===S.host&&s.rev<S.rev)return;lastS=Date.now();off=s.now-Date.now();if(s.g&&!G[s.g.id])return;const same=S&&S.rev===s.rev;S=s;if(q&&(s.ack?.[U.id]||0)>=q.aid)q=null;const ca=s.cack?.[U.id]||0;cq=cq.filter(c=>c.i>ca);if(!same||U.scr!=='game'){U.scr='game';save();render()}}
@@ -892,10 +1032,10 @@ async function mqttNet(code){ // page hébergée ailleurs : relais public, messa
  return{raw:o=>pub(o),state:o=>pub(o),me:o=>pub(o),sig:o=>pub(o,T+'/v'),ok:()=>cl.some(c=>c.connected),close(){setTimeout(()=>cl.forEach(c=>c.end(true)),500)}}}
 async function connect(code){N?.close();N=null;N=await (inClaude?roomNet:mqttNet)(code);lastS=Date.now();if(U.host){H.seen[U.id]=1;N.state(S)}else ping()}
 const netErr=e=>e?.message==='claude'?"Le salon n'est pas accessible ici. Il faut être connecté à Claude et invité sur cette page.":'Connexion impossible. Vérifie ton réseau et réessaie.';
-function leave(msg=''){camStop();camQuit();if(maj)setTimeout(doMaj,2500);vLeave();VO.ro={};chatOpen=false;pingN=-1;seenN=0;cq=[];HID.clear();if(N){if(!U.host)N.me({...me(),bye:1});N.close()}N=null;S=null;q=null;H={decks:H.decks,seen:{},out:{},mph:{},sx:{}};off=0;U.scr='home';U.room=null;U.host=false;U.err=msg;U.b=null;U.handed=null;sheet=null;M=null;save();render()}
+function leave(msg=''){geOff();GE.pos={};camStop();camQuit();if(maj)setTimeout(doMaj,2500);vLeave();VO.ro={};chatOpen=false;pingN=-1;seenN=0;cq=[];HID.clear();if(N){if(!U.host)N.me({...me(),bye:1});N.close()}N=null;S=null;q=null;H={decks:H.decks,seen:{},out:{},mph:{},sx:{}};off=0;U.scr='home';U.room=null;U.host=false;U.err=msg;U.b=null;U.handed=null;sheet=null;M=null;save();render()}
 let beat=0;
 setInterval(()=>{beat++;
- if(S&&isH()){const g=S.g;let ch=0;if(g?.end&&Date.now()>g.end&&D().time){D().time(g);ch=1}
+ if(S&&isH()){const g=S.g;let ch=0;if(g?.end&&Date.now()>g.end&&D().time){D().time(g);ch=1}if(g&&g.ph!=='over'&&D().tick?.(g))ch=1;
   if(!S.local&&beat%4===0){const o=S.players.filter(p=>online(p.id)).map(p=>p.id).join();if(o!==H.o){H.o=o;S.on=o.split(',');const k=g?.k;check();ch=1}}
   if(ch)commit();else if(N&&U.host&&beat%8===0){S.now=Date.now();N.state(S)}}
  if(N&&!U.host&&(beat%8===0||((q||cq.length)&&beat%3===0)||busyPic()))ping();
@@ -912,7 +1052,7 @@ const mArt=(h)=>`<svg class="art" viewBox="0 0 112 104" aria-hidden="true"><circ
 function home(){return`<div class="home">${scene()}<button class="ic gear" data-a="sheet" data-x="set" aria-label="Paramètres">${svg(I.gear,'0 0 24 24')}</button><h1 style="margin:0;padding:0;transform:none">${logo()}</h1><div class="gap"></div>${U.err?`<p class="err" role="alert">${esc(U.err)}</p>`:''}
  <button class="mode" data-a="scr" data-x="multi" style="--c:var(--sun)">${mArt(`<g fill="none" stroke="#2438ff" stroke-width="4" stroke-linecap="round" class="bl"><path d="M43 13Q56 3 69 13"/><path d="M35 5Q56-11 77 5"/></g>`+phone(25,60,-15,'#ff4f6d',0,.98)+phone(88,60,15,'#2f9bff',2,.98)+phone(56,56,0,'#1fb873',3,1.15))}<span><h2>Chacun son téléphone</h2><p>Un salon privé, un code, tout le monde rejoint.</p></span>${goA}</button>
  <button class="mode" data-a="local" style="--c:var(--pink)">${mArt(phone(52,50,-9,'#7a5cff',0,1.42)+vol('M112 104Q86 104 80 88L71 74Q67 66 75 64 81 63 86 71L90 77 84 52Q83 44 90 44 96 44 98 52L112 62Z','#ffb27a',3))}<span><h2>Un seul pour tous</h2><p>Un téléphone au milieu, on se le passe.</p></span>${goA}</button>
- <p class="badge">14 jeux, plus de 65 000 cartes, tout est gratuit</p></div>`}
+ <p class="badge">15 jeux, plus de 65 000 cartes, tout est gratuit</p></div>`}
 const top=(t,l,r='')=>`<header class="top">${l}<h2>${t}</h2>${r}</header>`;
 function multi(){return top('Chacun son téléphone',ico('back','scr','Retour','home'))+(U.invf?`<div class="bub">${mascot(24,56)}<p><b>${esc(U.invf[0])} t'a invité avec ce message</b><br>${esc(U.invf[1])}</p></div>`:'')+`<div class="center"><button class="txt" data-a="sheet" data-x="pl:me" style="text-decoration:none">${avatar(U,130)}<span style="text-decoration:underline;text-underline-offset:4px">Photo ou perso</span></button></div>
  <input type="text" id="nm" maxlength="14" placeholder="Ton blase" value="${esc(U.name)}" autocomplete="nickname" aria-label="Ton prénom ou pseudo">
@@ -989,7 +1129,7 @@ function hub(){const ps=S.players;return top(S.local?"T'abuses":'Le salon',ico('
  ${isH()?'':'<p class="center">L\'hôte choisit le jeu. Touche une tuile pour lire les règles.</p>'}
  ${S.ctx?(isH()?`<button class="badge" data-a="sheet" data-x="amb:">${ambN(S.ctx)}${S.ses?', toute la session':''} <u>Changer</u></button>`:`<p class="badge">${ambN(S.ctx)}</p>`):''}
  ${S.local?'':isH()?`<button class="badge" data-a="sheet" data-x="com:">${comN(S.com)} <u>Changer</u></button>`:`<p class="badge">${comN(S.com)}</p>`}
- <div class="tiles">${IDS.map((id,i)=>`<div class="cell ${i>1?'':'wide'}" style="--t2:${POST[id][1]}"><button class="tile" data-a="play" data-x="${id}">${poster(id,i>1?undefined:"-128 -2 292 142")}<b>${G[id].n}${i>1?'':`<span>${i?'Filles, garçons ou tout le monde : qui sera désigné ?':'Tirage au sort, chrono, et le groupe juge.'}</span>`}</b></button><button class="q" data-a="sheet" data-x="rule:${id}" aria-label="Règles de ${G[id].n}"><i>?</i></button></div>`).join('')}</div>`}
+ <div class="tiles">${IDS.map((id,i)=>`<div class="cell ${i>2?'':'wide'}" style="--t2:${POST[id][1]}"><button class="tile" data-a="play" data-x="${id}">${poster(id,i>2?undefined:"-128 -2 292 142")}<b>${G[id].n}${i>2?'':`<span>${['Tirage au sort, chrono, et le groupe juge.','Filles, garçons ou tout le monde : qui sera désigné ?','Dehors, avec le GPS : fuis, ou contamine tout le monde.'][i]}</span>`}</b></button><button class="q" data-a="sheet" data-x="rule:${id}" aria-label="Règles de ${G[id].n}"><i>?</i></button></div>`).join('')}</div>`}
 function waitScr(g,w){const l=w.who.filter(p=>!(p in g.in));return card(`<div class="${w.who.length===1&&g.id==='av'?'rl':''}">${l[0]?avatar(pl(l[0]),96):''}</div><h2>${w.who.length===1?`Au tour de ${nm(l[0])}`:q||U.id in g.in?"C'est envoyé":'La manche est en cours'}</h2>${w.who.length>1?`<p>On attend encore</p><div class="chips mid">${l.slice(0,12).map(i=>chip(i)).join('')}</div>${l.length>12?`<p>et ${l.length-12} autres</p>`:''}`:''}`)+hb(w.who.length>1?'Continuer sans eux':'Passer son tour',{force:1},'dark')}
 function pending(){const g=S.g,w=needOf(g);return w?w.who.find(p=>!(p in g.in)):null}
 function actor(){return S.local?(S.g&&pending())||null:U.id}
@@ -1002,6 +1142,8 @@ function camShow(g){const moi=g.who===U.id;
  if(g.ph==='jfin')return card(`${avatar(pl(g.who),110)}<h1>${g.jok?`Gage validé pour ${nm(g.who)}`:g.no.length?'Gage refusé':"Personne n'a pu voir"}</h1><p>${g.jok?'Tout le monde a validé, les points sont pris.':g.no.length?`Pas convaincu : ${g.no.map(nm).join(', ')}`:'Vérifiez votre connexion et réessayez.'}</p>`,g.jok?'var(--mint)':'var(--pink)')+(!g.jok&&moi?btn('Je recommence',{x:'camre'},'alt'):'')+nextB();
  return card(`<h2>${moi?'Ton gage':`${nm(g.who)} en direct`}</h2><p style="font-size:19px;line-height:1.3">${camTxt(g)}</p><div class="vw ${moi?'mir':''}" id="vslot"><span id="vst"></span></div>${g.end?timer(g):''}`,'var(--sky)')
  +(moi?(!CA.st?'<button class="big" data-a="camon">Allumer ma caméra selfie</button>':!g.live?btn('Montrer à tout le monde',{x:'camgo'}):btn("J'ai fini",{x:'camfin'}))+btn('Arrêter et passer ce gage',{x:'camnon'},'dark'):`<p class="center">${g.live?'Regarde bien, tu votes juste après.':'La caméra arrive…'}</p>`)}
+function wheelH(g){const L_=Array.from({length:Math.ceil(6/g.l.length)},()=>g.l).flat(),n=L_.length,a=360/n,rot=2160-(g.w+.5+g.jt)*a,pt=(d,r)=>{const t=(d-90)*Math.PI/180;return[(100+r*Math.cos(t)).toFixed(2),(100+r*Math.sin(t)).toFixed(2)]},fs=Math.max(4,Math.min(13,170/n+3));
+  return`<div class="wheel"><svg viewBox="0 0 200 200" class="disc" style="transform:rotate(${rot}deg)" role="img" aria-label="La roue s'arrête sur ${nm(g.l[g.w])}">${L_.map((id,i)=>{const m=(i+.5)*a,nme=[...pl(id).name].slice(0,11).join('');return(n===1?`<circle cx="100" cy="100" r="96" fill="${COL[1]}"/>`:`<path d="M100 100L${pt(i*a,96)}A96 96 0 ${a>180?1:0} 1 ${pt((i+1)*a,96)}Z" fill="${COL[(i===n-1&&n%8===1?i+3:i)%8]}" stroke="#0b0d2e" stroke-width="${n>40?.4:1.5}"/>`)+(n>70?'':`<text transform="rotate(${m-90} 100 100) translate(184 100)" text-anchor="end" dominant-baseline="central" font-size="${fs}" font-weight="800" fill="#0b0d2e">${esc(nme)}</text>`)}).join('')}</svg><svg class="rim" viewBox="0 0 200 200"><circle cx="100" cy="100" r="93" fill="url(#gV)" opacity=".75"/><circle cx="100" cy="100" r="95" fill="none" stroke="#7a3d00" stroke-width="11"/><circle cx="100" cy="100" r="95" fill="none" stroke="url(#gG)" stroke-width="8"/>${Array.from({length:20},(_,i)=>bulb(+(100+95*Math.sin(i*Math.PI/10)).toFixed(1),+(100-95*Math.cos(i*Math.PI/10)).toFixed(1),2.7,i)).join('')}${shd(100,106,25,24,.35)}${vol(cir(100,100,23),'#ff4f6d',4)}${face(100,101,.68,0)}</svg><svg class="ptr" viewBox="0 0 40 46"><path d="M20 44 4 8Q20-4 36 8Z" fill="#ff4f6d" stroke="#070824" stroke-width="4" stroke-linejoin="round"/><path d="M20 38 8 10Q20 1 32 10Z" fill="url(#gV)"/><circle cx="20" cy="12" r="4.500" fill="url(#gB)"/></svg></div>`}
 const podium=l=>`<div class="pod">${[1,0,2].map(i=>l[i]?`<div style="--h:${[96,70,50][i]}px;--m:${['#ffc400','#c3cbe6','#e08a4a'][i]}">${avatar(l[i],i?58:76)}<span>${esc(l[i].name)}</span><u>${i+1}</u></div>`:'').join('')}</div>`;
 function finale(g){const p=i=>(S.score[i]||0)-(g.s0?.[i]||0),l=S.players.filter(x=>g.ps?.includes(x.id)).sort((a,b)=>p(b.id)-p(a.id)),m=l.length?p(l[0].id):0,w=l.filter(x=>p(x.id)===m);
  return card(`<p>Partie terminée en ${+g.n} manche${g.n>1?'s':''}</p><h1>${m<=0?'Pas de points, que des dossiers':w.length>3?'Égalité générale':w.map(x=>esc(x.name)).join(' et ')+(w.length>1?' gagnent':' gagne')}</h1>${m>0?podium(l):l.slice(0,3).map(x=>avatar(x,80)).join('')}${m>0?`<div class="res">${l.map(x=>`<div>${avatar(x,38)}<span>${esc(x.name)}</span><b>${p(x.id)>0?'+':''}${p(x.id)}</b></div>`).join('')}</div>`:''}`,'var(--sun)')+hb('Rejouer',{go:g.id,op:g.op,re:1})+hb('Changer de jeu',{quit:1},'dark')+wait1("L'hôte choisit la suite.")}
@@ -1022,8 +1164,8 @@ const seg=(a,l,v)=>`<div class="seg">${l.map(([k,t])=>`<button data-a="${a}" dat
 function playerSheet(id){const mine=id==='me'||id===U.id,p=id==='me'?U:S?.players.find(p=>p.id===id);if(!p)return'';
  return`<div style="display:grid;justify-items:center;gap:8px">${avatar(p,128)}<h2>${esc(p.name||'Ta tête')}</h2></div><button class="big" data-a="photo" data-x="${id}">${p.ph?'Changer la photo':'Mettre une photo'}</button>${p.ph?`<button class="big alt2" data-a="recrop" data-x="${id}">Recadrer</button><button class="big alt2" data-a="nophoto" data-x="${id}">Enlever la photo</button>`:`<button class="big alt2" data-a="mask" data-x="${id}">Changer de perso</button>`}<p>Genre</p>${seg('sx:'+id,SXS,p.sx||'')}${S&&!S.local&&!mine?`<button class="big no" data-a="kick" data-x="${id}">Retirer du salon</button>`:''}`}
 function sheetH(){if(!sheet)return'';const[k,x]=sheet.split(':');let h='';const close='<button class="big dark" data-a="close">Fermer</button>';
- if(k==='rule')h=`<div style="--t2:${POST[x][1]};border-radius:22px;overflow:hidden;border:3px solid var(--lip);height:150px">${poster(x,'-80 -4 320 148').replaceAll('p-'+x,'r-'+x).replace('<svg','<svg style="width:100%;height:100%"')}</div><h2>${G[x].n}</h2><p>${esc(G[x].r)}</p><p>À partir de ${G[x].min} joueurs. ${left(x).toLocaleString('fr-FR')} cartes que ce téléphone n'a jamais sorties, sur ${count(x).toLocaleString('fr-FR')}.</p>${isH()?`<button class="big" data-a="play" data-x="${x}">Jouer</button>`:''}${close}`;
- if(k==='com')h=comSheet(x);if(k==='inv'&&S)h=invSheet();
+ if(k==='rule')h=`<div style="--t2:${POST[x][1]};border-radius:22px;overflow:hidden;border:3px solid var(--lip);height:150px">${poster(x,'-80 -4 320 148').replaceAll('p-'+x,'r-'+x).replace('<svg','<svg style="width:100%;height:100%"')}</div><h2>${G[x].n}</h2><p>${esc(G[x].r)}</p><p>À partir de ${G[x].min} joueurs.${x==='manhunt'?'':` ${left(x).toLocaleString('fr-FR')} cartes que ce téléphone n'a jamais sorties, sur ${count(x).toLocaleString('fr-FR')}.`}</p>${isH()?`<button class="big" data-a="play" data-x="${x}">Jouer</button>`:''}${close}`;
+ if(k.startsWith('mh'))h=mhSheet(k);if(k==='com')h=comSheet(x);if(k==='inv'&&S)h=invSheet();
  if(k==='opt'&&S)h=optSheet(x);
  if(k==='amb'&&S)h=ambSheet(x);
  if(k==='pl')h=playerSheet(x)+'<button class="big dark" data-a="close">OK</button>';
@@ -1073,7 +1215,8 @@ const FX={
  wheel(){const e=$('#app .disc');if(!e)return;const n=e.querySelectorAll('text').length||24,rot=parseFloat(e.style.transform.slice(7)),bz=(a,b,u)=>3*u*(1-u)*(1-u)*a+3*u*u*(1-u)*b+u*u*u;
   whl=ac.createGain();whl.connect(mst);let k=0,last=-1;for(let i=1;i<=1200;i++){const u=i/1200,t=bz(.12,.08,u)*4.2,p=bz(.72,1,u),c=Math.floor(rot*p/(360/n));if(c>k){k=c;if(t-last>.035){last=t;nt(1250,800,t,.03,.24,'square',whl)}}}}
 };
-const sfx=n=>{if(n&&on_())try{FX[n]()}catch{}};
+const cache=()=>{const g=S?.g;return g?.id==='manhunt'&&['fuite','chasse'].includes(g.ph)&&!hunt(U.id)};
+const sfx=n=>{if(n&&on_()&&!cache())try{FX[n]()}catch{}};
 const hush=()=>{if(whl){whl.gain.value=0;whl.disconnect();whl=null}};
 let nbP=0;
 function people_(){const n=S&&!S.local?(S.on||[]).length:0;if(nbP&&n>nbP)sfx('join');else if(n&&n<nbP)sfx('bye');nbP=n}
@@ -1086,7 +1229,7 @@ function enter(){ // à chaque nouvel écran
  clearInterval(rollT);app.classList.remove('in','lost','rolling');void app.offsetWidth;
  app.querySelectorAll('.tiles,.stack,.res,.chips,.two,.grid,.word').forEach(l=>[...l.children].forEach((e,i)=>e.style.setProperty('--n',i)));
  app.classList.add('in');
- const g=S?.g;if(!g)return;if(g.id==='roue'&&g.ph==='fin'){const k=g.k;if(calm.matches)sfx('land');else{sfx('wheel');setTimeout(()=>{if(S?.g?.k===k&&S.g.id==='roue'){party();sfx('land');navigator.vibrate?.([80,40,160])}},4250)}return}const bad=(g.id==='defi'&&!g.w)||(['enchere','dessin','chrono'].includes(g.id)&&!g.ok);
+ const g=S?.g;if(!g)return;if((g.id==='roue'&&g.ph==='fin')||g.ph==='tir'){const k=g.k;if(calm.matches)sfx('land');else{sfx('wheel');setTimeout(()=>{if(S?.g?.k===k){party();sfx('land');navigator.vibrate?.([80,40,160])}},4250)}return}const bad=(g.id==='defi'&&!g.w)||(['enchere','dessin','chrono'].includes(g.id)&&!g.ok);
  if(g.ph==='over'||(g.ph==='jfin'&&g.jok)){party();sfx('win')}else if(g.ph==='jfin'){app.classList.add('lost');sfx('lose')}else if(g.ph==='fin'||(g.ph==='out'&&g.win)){if(bad){app.classList.add('lost');sfx('lose')}else{party();sfx('win')}}else if(g.ph==='out'||(g.ph==='talk'&&g.id!=='infiltre'))sfx('reveal');
  const rl=$('#app .rl');if(rl&&!calm.matches&&S.players.length>1){const end=rl.innerHTML,n=rl.children.length;let i=0;app.classList.add('rolling');
   rollT=setInterval(()=>{if(++i<=13)sfx('roll');if(i>13){clearInterval(rollT);sfx('land');rl.innerHTML=end;rl.classList.add('land');app.classList.remove('rolling');navigator.vibrate?.(60);const b=rl.getBoundingClientRect();if(b.width)burst(b.left+b.width/2,b.top+b.height/2,24,6);return}
@@ -1099,7 +1242,7 @@ function render(){
  else if(!S.g){h=hub();k='hub'}else{h=game();k=['g',S.g.id,S.g.k,S.local?pending():'',U.handed,!!q].join()}
  if(h!==lastH){const keep={},f=document.activeElement?.id;if(k===key)app.querySelectorAll('input').forEach(e=>keep[e.id]=e.value);
   app.innerHTML=lastH=h;if(k===key)for(const i in keep){const e=document.getElementById(i);if(e)e.value=keep[i]}if(f&&k===key)document.getElementById(f)?.focus({preventScroll:true});
-  const nw=k!==key;if(nw){scrollTo(0,0);pts=[];t0=0}else{clearInterval(rollT);app.classList.remove('in','lost','rolling')}key=k;pad();if(nw)enter()}camSync();
+  const nw=k!==key;if(nw){scrollTo(0,0);pts=[];t0=0}else{clearInterval(rollT);app.classList.remove('in','lost','rolling')}key=k;pad();if(nw)enter()}camSync();mhSync();
  const o=sheetH();if(o!==lastO){const same=sheet&&sheet===lastK,sc=over.querySelector('.sheet>div')?.scrollTop||0,fa=document.activeElement?.dataset,fs=fa&&fa.a?`[data-a="${fa.a}"][data-x="${fa.x||''}"]`:'';over.innerHTML=lastO=o;lastK=sheet;if($('#iv'))$('#iv').value=U.inv||'';if(same){over.firstChild.classList.add('still');over.querySelector('.sheet>div').scrollTop=sc;(fs?over.querySelector(fs):null)?.focus({preventScroll:true})}else over.querySelector('[role=dialog] button')?.focus({preventScroll:true})}}
 
 /* ---------- GESTES ---------- */
@@ -1125,12 +1268,13 @@ const A={
   try{S=s;const hold=S;await connect(U.room);S=hold;U.scr='game';if(!inClaude&&!window.qrcode)script('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js').then(()=>render()).catch(()=>{})}catch(e){S=null;U.host=false;U.room=null;U.err=netErr(e)}U.busy='';save();render()},
  async join(){U.pre=norm($('#cd').value).replace(/[^A-Z]/g,'');if(!name()||U.busy)return;if(U.pre.length!==6){U.err='Le code fait 6 lettres.';return render()}U.busy='join';render();U.host=false;U.room=U.pre;aid=Date.now();
   try{await connect(U.room);for(let i=0;i<50&&!S&&N;i++)await new Promise(r=>setTimeout(r,250));if(!S){N?.close();N=null;U.room=null;U.err='Aucun salon ouvert avec ce code. Vérifie les lettres.'}}catch(e){U.room=null;U.err=netErr(e)}U.busy='';save();render()},
- camon(){camOn()},
+ camon(){camOn()},geon(){geOn()},toHubSafe(){isH()?A.toHub():A.askQuit()},mhcentre(){if(GE.me)send({x:'centre',p:GE.me.slice(0,2)})},
+ mhdo(x){sheet=null;send(x==='aide'?{x:'pause',h:1}:{x})},mhclaim(x){sheet=null;send({x:'claim',f:x});render()},mhuse(x){sheet=null;if(x==='leurre'){GE.pick=true;render();mhDraw(true);$('#mslot')?.scrollIntoView({block:'center'})}else send({x:'gad',g:x});render()},
  chat(){chatOpen=!chatOpen;dock()},mic(){vMic()},vq(){vLeave()},vm(x){VO.off.has(x)?VO.off.delete(x):VO.off.add(x);if(VO.p[x]?.el)VO.p[x].el.muted=VO.off.has(x);dock()},qk(x){say(x)},hid(x){HID.has(x)?HID.delete(x):HID.add(x);drawn=-1;dock()},
  recrop(x){picFor=x;const p=x==='me'?U:pl(x),v=p.ph;if(SRC[v])crop(SRC[v]);else{const i=new Image;i.onload=()=>crop(toCan(i));i.src=PH[v]}},
  share(){sheet='inv:';render();return;const t={title:"T'abuses",text:`Rejoins le salon ${U.room}`,url:link()};if(navigator.share)navigator.share(t).catch(()=>{});else navigator.clipboard?.writeText(t.url).then(()=>{const b=$('[data-a=share]');if(b)b.textContent='Lien copié'}).catch(()=>{})},
  del(x){S.players=S.players.filter(p=>p.id!==x);commit()},reface(x){const p=pl(x);p.av=(p.av+9)%48;commit()},
- play(x){if(!isH()){sheet='rule:'+x;return render()}const n=S.players.filter(p=>online(p.id)).length;if(n<G[x].min){sheet=null;S.msg=`${G[x].n} se joue à partir de ${G[x].min} joueurs. Vous êtes ${n}.`;commit();scrollTo(0,0);return}if(!S.ses||!S.ctx){M=null;sheet='amb:'+x;return render()}sheet='opt:'+x;render()},
+ play(x){if(!isH()){sheet='rule:'+x;return render()}const n=S.players.filter(p=>online(p.id)).length;if(n<G[x].min){sheet=null;S.msg=`${G[x].n} se joue à partir de ${G[x].min} joueurs. Vous êtes ${n}.`;commit();scrollTo(0,0);return}if(x==='manhunt'&&(S.local||inClaude)){sheet=null;S.msg=S.local?'Manhunt se joue dehors, chacun avec son téléphone. Crée un salon pour y jouer.':'Manhunt a besoin du GPS : il marche seulement sur ton site.';commit();scrollTo(0,0);return}if(x!=='manhunt'&&(!S.ses||!S.ctx)){M=null;sheet='amb:'+x;return render()}sheet='opt:'+x;render()},
  toHub(){send({quit:1},S.host)},skip(){sheet=null;U.b=null;act(S.host,{next:1},S.g?.k);commit()},
 
  addp(x){const i=$('#np'),n=i.value.trim().slice(0,14);if(!n){sfx('nope');$('#nph').textContent="Écris d'abord un prénom";i.focus();return}S.players.push({id:rid(8),name:n,av:(S.players.length*11+U.av)%48,sx:x});i.value='';commit();$('#np')?.focus()},
